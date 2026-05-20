@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Помощь в получении водительского удостоверения | ВУ-Консалт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.95);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3a5f, #2c7da0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 12px;
+            color: #5b6e8c;
+        }
+        .header-contacts {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header-phone {
+            font-weight: 700;
+            font-size: 20px;
+            color: #1e3a5f;
+            text-decoration: none;
+        }
+        .header-phone i {
+            margin-right: 8px;
+            color: #2c7da0;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c7da0;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            background: #2c7da0;
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 60px 0;
+            align-items: center;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: #334155;
+            margin-bottom: 30px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+        color: #1e3a5f;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .hero-image {
+            flex: 1;
+            background: linear-gradient(135deg, #d9e6f2, #f0f4f9);
+            border-radius: 32px;
+            padding: 30px;
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-image i {
+            font-size: 120px;
+            color: #2c7da0;
+            opacity: 0.7;
+        }
+
+        /* CTA Button */
+        .btn-primary {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(30,58,95,0.2);
+        }
+        .btn-primary:hover {
+            background: #2c7da0;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e3a5f;
+            color: #1e3a5f;
+            padding: 12px 28px;
+            border-radius: 44px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        /* Cities */
+        .cities {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .cities h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .cities-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .city {
+            background: #f1f5f9;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .city i {
+            color: #2c7da0;
+        }
+
+        /* Features Grid */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .feature-icon i {
+            font-size: 32px;
+            color: #1e3a5f;
+        }
+        .feature-card h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .feature-card p {
+            color: #475569;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border: 2px solid #2c7da0;
+            transform: scale(1.02);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c7da0;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .price {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1e3a5f;
+            margin: 20px 0;
+        }
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .pricing-card li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-card li i {
+            color: #10b981;
+            width: 20px;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .review-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #1e3a5f, #2c7da0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 22px;
+        }
+        .review-stars {
+            color: #fbbf24;
+            margin-top: 5px;
+        }
+        .review-text {
+            color: #334155;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* How it works */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 50px 0;
+        }
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 24px;
+            background: white;
+            border-radius: 24px;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px 24px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+         }
+        .faq-question i {
+            transition: 0.2s;
+        }
+        .faq-answer {
+            padding: 0 24px 20px;
+            color: #475569;
+            display: none;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Contacts Block */
+        .contacts-block {
+            background: linear-gradient(135deg, #1e3a5f, #2c7da0);
+            border-radius: 32px;
+            padding: 48px;
+            margin: 60px 0;
+            color: white;
+        }
+        .contacts-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .contacts-info {
+            flex: 1;
+        }
+        .contacts-info h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        .contacts-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .contacts-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .contacts-social a:hover {
+            background: white;
+            color: #1e3a5f;
+        }
+        .contacts-form {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            color: #0f172a;
+        }
+        .contacts-form h4 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .contacts-form input,
+        .contacts-form select {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 15px;
+        }
+        .contacts-form button {
+            width: 100%;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-window {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 32px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        .modal-window h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .modal-window input,
+        .modal-window select {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+        }
+        .modal-window button {
+            width: 100%;
+            background: #1e3a5f;
+            color: white;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 32px; }
+            .header-inner { flex-direction: column; text-align: center; }
+            .contacts-inner { flex-direction: column; }
+            .contacts-block { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="logo">
+                <h1>ВУ-Консалт</h1>
+                <p>Помощь в получении водительских прав</p>
+            </div>
+            <div class="header-contacts">
+                <a href="tel:+78005551234" class="header-phone"><i class="fas fa-phone-alt"></i> 8 (800) 555-12-34</a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                </div>
+                <button class="btn-primary" id="showFormBtn" style="padding: 10px 24px; font-size: 14px;"><i class="fas fa-pen"></i> Заявка</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-check-circle"></i> Официальная помощь</div>
+            <h1>Получите водительское удостоверение<br>без лишних хлопот</h1>
+            <p>Помогаем с записью в ГИБДД, сбором документов, медицинской справкой и подготовкой к экзаменам. Работаем по всей России.</p>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-number">5000+</div><div class="stat-label">довольных клиентов</div></div>
+                <div class="stat"><div class="stat-number">3 дня</div><div class="stat-label">средний срок помощи</div></div>
+                <div class="stat"><div class="stat-number">98%</div><div class="stat-label">успешных обращений</div></div>
+            </div>
+            <button class="btn-primary" id="showFormBtn2"><i class="fas fa-headset"></i> Получить консультацию</button>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-id-card"></i>
+        </div>
+    </div>
+
+    <div class="cities">
+        <h3><i class="fas fa-map-marker-alt"></i> Работаем в городах:</h3>
+        <div class="cities-grid">
+            <span class="city"><i class="fas fa-star"></i> Москва</span>
+            <span class="city"><i class="fas fa-star"></i> Санкт-Петербург</span>
+            <span class="city">Казань</span>
+            <span class="city">Екатеринбург</span>
+            <span class="city">Новосибирск</span>
+            <span class="city">Нижний Новгород</span>
+            <span class="city">Ростов-на-Дону</span>
+            <span class="city">Краснодар</span>
+            <span class="city">Самара</span>
+            <span class="city">Уфа</span>
+            <span class="city">Воронеж</span>
+            <span class="city">Челябинск</span>
+        </div>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-file-medical"></i></div><h4>Медицинская справка</h4><p>Поможем быстро пройти медкомиссию в лицензированных центрах</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-calendar-check"></i></div><h4>Запись в ГИБДД</h4><p>Выберем удобное время и подразделение для сдачи экзаменов</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-exchange-alt"></i></div><h4>Замена прав</h4><p>Поможем заменить удостоверение при истечении срока или утере</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-passport"></i></div><h4>Иностранные права</h4><p>Консультации по обмену иностранных водительских удостоверений</p></div>
+    </div>
+
+    <div class="section-title">Стоимость услуг</div>
+    <div class="pricing-grid">
+        <div class="pricing-card"><h4>Консультация</h4><div class="price">Бесплатно</div><ul><li><i class="fas fa-check"></i> Анализ вашей ситуации</li><li><i class="fas fa-check"></i> Перечень документов</li><li><i class="fas fa-check"></i> Сроки и стоимость</li></ul><button class="btn-outline" style="width:100%" id="showFormBtn3">Оставить заявку</button></div>
+        <div class="pricing-card popular"><div class="popular-badge">Популярный</div><h4>Полное сопровождение</h4><div class="price">от 4 900 ₽<span>/под ключ</span></div><ul><li><i class="fas fa-check"></i> Медсправка без очередей</li><li><i class="fas fa-check"></i> Запись в ГИБДД</li><li><i class="fas fa-check"></i> Подготовка документов</li><li><i class="fas fa-check"></i> Сопровождение на экзамене</li></ul><button class="btn-primary" style="width:100%" id="showFormBtn4">Выбрать</button></div>
+        <div class="pricing-card"><h4>Замена прав</h4><div class="price">от 2 500 ₽</div><ul><li><i class="fas fa-check"></i> Помощь при утере</li><li><i class="fas fa-check"></i> Замена по истечении срока</li><li><i class="fas fa-check"></i> При смене ФИО</li></ul><button class="btn-outline" style="width:100%" id="showFormBtn5">Оставить заявку</button></div>
+    </div>
+
+    <div class="section-title">Как мы работаем</div>
+    <div class="steps">
+        <div class="step"><div class="step-number">1</div><h4>Оставьте заявку</h4><p>Заполните форму или позвоните нам</p></div>
+        <div class="step"><div class="step-number">2</div><h4>Консультация</h4><p>Специалист разбирает вашу ситуацию</p></div>
+        <div class="step"><div class="step-number">3</div><h4>Сбор документов</h4><p>Помогаем подготовить все справки</p></div>
+        <div class="step"><div class="step-number">4</div><h4>Запись в ГИБДД</h4><p>Бронируем удобную дату и время</p></div>
+        <div class="step"><div class="step-number">5</div><h4>Получение прав</h4><p>Сопровождаем до получения ВУ</p></div>
+    </div>
+
+    <div class="section-title">Отзывы наших клиентов</div>
+    <div class="reviews-grid">
+        <div class="review-card"><div class="review-header"><div class="review-avatar">АК</div><div><strong>Анна Ковалёва</strong><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><div class="review-text">“Помогли восстановить права после утери в Москве. Всё сделали быстро, я даже не заметила бюрократических сложностей. Спасибо!”</div></div>
+        <div class="review-card"><div class="review-header"><div class="review-avatar">ДМ</div><div><strong>Дмитрий Морозов</strong><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><div class="review-text">“Менял иностранные права на российские в Питере. Очень помогли с переводом и записью в ГИБДД. Всё чётко, без очередей.”</div></div>
+        <div class="review-card"><div class="review-header"><div class="review-avatar">ЕП</div><div><strong>Елена Павлова</strong><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div></div><div class="review-text">“Сдавала на права в Казани, переживала очень. Ребята подготовили меня, записали на удобное время. Сдала с первого раза!”</div></div>
+    </div>
+
+    <div class="section-title">Часто задаваемые вопросы</div>
+    <div class="faq-grid">
+        <div class="faq-item"><div class="faq-question">Сколько времени занимает получение прав с вашей помощью? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">В среднем от 3 до 14 дней в зависимости от загруженности ГИБДД и вашей готовности. Мы ускоряем процесс на этапе сбора документов и записи.</div></div>
+        <div class="faq-item"><div class="faq-question">Вы работаете официально? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Да, мы заключаем договор и предоставляем все документы. Работаем в рамках законодательства, не предлагаем «серых» схем.</div></div>
+        <div class="faq-item"><div class="faq-question">Какие документы нужны для замены прав? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Паспорт, старое ВУ (если есть), медсправка, фото. Мы поможем собрать всё и запишем в ГИБДД.</div></div>
+        <div class="faq-item"><div class="faq-question">Вы помогаете только в Москве и Питере? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Нет, мы работаем по всей России. В любом городе, где есть ГИБДД, мы можем оказать дистанционную помощь.</div></div>
+    </div>
+
+    <!-- Контакты блок -->
+    <div class="contacts-block">
+        <div class="contacts-inner">
+            <div class="contacts-info">
+                <h3><i class="fas fa-phone-alt"></i> Свяжитесь с нами</h3>
+                <p>Мы на связи ежедневно с 9:00 до 21:00</p>
+                <div class="contact-item"><i class="fas fa-phone"></i> <a href="tel:+78005551234">8 (800) 555-12-34</a> (бесплатно по РФ)</div>
+                <div class="contact-item"><i class="fas fa-mobile-alt"></i> <a href="tel:+74951234567">+7 (495) 123-45-67</a> (Москва)</div>
+                <div class="contact-item"><i class="fab fa-whatsapp"></i> <a href="#">+7 (900) 123-45-67 (WhatsApp)</a></div>
+                <div class="contact-item"><i class="fab fa-telegram"></i> <a href="#">@vu_konsult (Telegram)</a></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:info@vu-consult.ru">info@vu-consult.ru</a></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Тверская, д. 18, офис 401</div>
+                <div class="contacts-social">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="contacts-form">
+                <h4>Оставить заявку</h4>
+                <input type="tel" id="contactPhone" placeholder="Ваш номер телефона *">
+                <select id="contactCity">
+                    <option value="" disabled selected>Выберите город</option>
+                    <option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option><option>Новосибирск</option><option>Нижний Новгород</option><option>Ростов-на-Дону</option><option>Другой город</option>
+                </select>
+                <button id="contactSubmitBtn">Отправить заявку</button>
+                <p style="font-size:12px; margin-top:12px;">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <div class="container">
+        <p>© 2025 ВУ-Консалт — официальная помощь в получении водительского удостоверения</p>
+        <p style="margin-top: 10px; font-size: 12px;">Не является юридической услугой. Информационно-консультационная поддержка.</p>
+    </div>
+</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="callbackModal">
+    <div class="modal-window">
+        <span class="modal-close" id="closeModalBtn">&times;</span>
+        <h3><i class="fas fa-id-card"></i> Быстрая заявка</h3>
+        <p style="margin-bottom: 20px;">Оставьте номер и город — специалист перезвонит</p>
+        <input type="tel" id="modalPhone" placeholder="Номер телефона *">
+        <select id="modalCity">
+            <option value="" disabled selected>Выберите город</option>
+            <option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option><option>Новосибирск</option><option>Нижний Новгород</option><option>Ростов-на-Дону</option><option>Другой город</option>
+        </select>
+        <button id="modalSubmitBtn">Отправить</button>
+    </div>
+</div>
+
+<script>
+    // Модальное окно
+    const modal = document.getElementById('callbackModal');
+    const showBtns = document.querySelectorAll('#showFormBtn, #showFormBtn2, #showFormBtn3, #showFormBtn4, #showFormBtn5');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    setTimeout(() => { modal.classList.add('active'); }, 400);
+    showBtns.forEach(btn => btn.addEventListener('click', () => modal.classList.add('active')));
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('active'); });
+
+    function sendForm(phone, city) {
+        if(!phone || phone.length < 6) { alert("Введите корректный номер телефона"); return false; }
+        if(!city) { alert("Выберите город"); return false; }
+        alert(✅ Заявка принята! Мы перезвоним на ${phone} (${city}) в ближайшее время.);
+        return true;
+    }
+
+    document.getElementById('modalSubmitBtn').addEventListener('click', () => {
+        let phone = document.getElementById('modalPhone').value;
+        let city = document.getElementById('modalCity').value;
+        if(sendForm(phone, city)) { modal.classList.remove('active'); document.getElementById('modalPhone').value = ''; }
+    });
+    document.getElementById('contactSubmitBtn').addEventListener('click', () => {
+        let phone = document.getElementById('contactPhone').value;
+        let city = document.getElementById('contactCity').value;
+        sendForm(phone, city);
+    });
+
+    // FAQ раскрытие
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            q.parentElement.classList.toggle('active');
+        });
+    });
+</script>
+</body>
+</html>
